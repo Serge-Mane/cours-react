@@ -4,8 +4,8 @@ function App() {
   return (
     <section>
       <Messages firstName="Serge" lastName="MANE"/>
-      <Messages />
-      <Messages />
+      <Messages firstName="Sam" lastName="TECH"/>
+      <Messages firstName="dev" lastName="OPS"/>
     </section>
   )
 }
