@@ -6,10 +6,15 @@ type Props={
 }
 function Messages(props:Props){
     return(
+        <>
         <p>Bonjour {props.firstName} {props.lastName}
-        {props?.email && <span>{props.email}</span>}
-        {props?.phone ? <span>{props.phone}</span> : null}
         </p>
+        <p>
+            {props?.email && <span>{props.email}</span>}
+        {props?.phone ? <span>{props.phone}</span> : null}
+        
+        </p>
+        </>
     )
 }
 
