@@ -1,7 +1,12 @@
+import Messages from "./components/Message"
+
 function App() {
   return (
-    <h1>Formation React
-    </h1>
+    <section>
+      <Messages />
+      <Messages />
+      <Messages />
+    </section>
   )
 }
 
