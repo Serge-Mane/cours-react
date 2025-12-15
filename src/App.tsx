@@ -3,7 +3,7 @@ import Messages from "./components/Message"
 function App() {
   return (
     <section>
-      <Messages />
+      <Messages firstName="Serge" lastName="MANE"/>
       <Messages />
       <Messages />
     </section>

@@ -1,6 +1,6 @@
-function Messages(){
+function Messages(props){
     return(
-        <p>Premier Composant</p>
+        <p>Bonjour {props.firstName} {props.lastName}</p>
     )
 }
 
