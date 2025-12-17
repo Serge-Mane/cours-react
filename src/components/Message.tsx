@@ -8,12 +8,7 @@ type Props={
 function Messages(props:Props){
     return(
         <div className="message">
-        <p>{props.texte} {props.firstName} {props.lastName}
-        </p>
-        <p>
-            {props?.email && <span>{props.email}</span>}
-        {props?.phone ? <span>{props.phone}</span> : null}
-        
+        <p>{props.texte} 
         </p>
         </div>
     )

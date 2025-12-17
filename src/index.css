@@ -1,7 +1,12 @@
-.message{
-    border: 2px solid blanchedalmond ;
+.user{
+    border: 2px solid rgb(193, 190, 186) ;
     border-radius: 10px;
-    background-color: antiquewhite;
-    margin-bottom: 5px;
+    background-color: rgb(210, 206, 200);
     padding: 5px;
+}
+
+.grid{
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(2,1fr);
 }
