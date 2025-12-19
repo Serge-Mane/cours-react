@@ -5,7 +5,6 @@ const USERS=[
     "picture": "http://placehold.it/32x32",
     "firstName": "Bush",
     "lastName": "Sophie",
-    "email": "sophiebush@tribalog.com",
     "phone": "+1 (967) 543-2227",
     "address": "239 Martense Street, Why, Puerto Rico, 7107",
     "about": "aute mollit excepteur eiusmod ex eu dolor adipisicing do nulla Lorem consequat occaecat minim duis"
@@ -60,7 +59,6 @@ const USERS=[
     "picture": "http://placehold.it/32x32",
     "firstName": "Mccall",
     "lastName": "Simpson",
-    "email": "simpsonmccall@tribalog.com",
     "phone": "+1 (953) 583-2360",
     "address": "380 Olive Street, Wakulla, Nebraska, 1905",
     "about": "id elit veniam occaecat nulla do ullamco dolore dolore sint cillum mollit veniam tempor enim"
