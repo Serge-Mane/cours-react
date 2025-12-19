@@ -3,9 +3,10 @@ import {USERS } from "./utils/data";
 
 function App() {
   return (
-    <section>
-           <Users users={USERS}/>
- </section>
+   <section className="container mx-auto">
+  <Users users={USERS} />
+</section>
+
   );
 }
 

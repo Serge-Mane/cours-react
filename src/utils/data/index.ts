@@ -164,7 +164,7 @@ const USERS=[
     "address": "763 Hazel Court, Clayville, California, 1599",
     "about": "in pariatur dolor do Lorem pariatur sunt ullamco reprehenderit enim aliqua cillum nisi minim cillum"
   }
-]
+];
 
 const MESSAGES=[
   {
