@@ -17,15 +17,15 @@ type Props={
 }
 function Users({users}:Props){
     const [usersSorted,setUsersSorted]=useState(users);
+    const [alphabetOrder,setAlphabetOrder]=useState(1);
     //fonction flecher
     const sortBy=(field:string,value:string)=>{
-        console.log(field)
         const result=usersSorted.sort((firstUser:User,secondUser:User)=>{
             const fieldInFirstUser=firstUser[field as keyof User] || "";
             const fieldInSecondUser=secondUser[field as keyof User] ||"";
 
             let order=1;
-            if(value=="male"){
+            if(value==="male" || value==="-1"){
                 order=-1;
             }
 
@@ -41,12 +41,35 @@ function Users({users}:Props){
         setUsersSorted([...result]);
     };
 
+     const sortByAlphabeticaly=()=>{
+        const result=usersSorted.sort((firstUser:User,secondUser:User)=>{
+            const fieldInFirstUser=firstUser.firstName;
+            const fieldInSecondUser=secondUser.firstName;
+
+            const order=alphabetOrder=== 1 ? -1 : 1;
+            setAlphabetOrder(order);
+            let sortResult=0;
+            if(fieldInFirstUser > fieldInSecondUser){
+               sortResult=1;
+            }
+            if(fieldInFirstUser < fieldInSecondUser){
+                sortResult= -1;
+            }
+            return sortResult * alphabetOrder;
+        });
+        setUsersSorted([...result]);
+    };
+
     return (
         <section >
             <div className="flex justify-end items-center tex-sm mb-2 gap-2">
                 <span>Trier par...</span>
-                <button type="button" className="border border-gray-200 bg-gray-50 rounded-md py-1 px-2 text-sm" onClick={()=>sortBy("gender","male")}>Hommes</button>
-                <button type="button" className="border border-gray-200 bg-gray-50 rounded-md py-1 px-2 text-sm" onClick={()=>sortBy("gender","female")}>Femmes</button>
+                <button type="button" className="border border-gray-200 bg-green-100 rounded-md py-1 px-2 text-sm" 
+                onClick={()=>sortBy("gender","male")}>Hommes</button>
+                 <button type="button" className="border border-gray-200 bg-blue-100 rounded-md py-1 px-2 text-sm" 
+                onClick={()=>sortBy("gender","female")}>Femmes</button>
+                <button type="button" className="border border-gray-200 bg-yellow-100 rounded-md py-1 px-2 text-sm" 
+                onClick={()=>sortByAlphabeticaly()}>DE A - Z / Z - A</button>
             </div>
             <div className="grid md:grid-cols-3 gap-4">
             {usersSorted.map(({id,firstName,lastName,email="Indisponible",phone,gender}:User)=>(
