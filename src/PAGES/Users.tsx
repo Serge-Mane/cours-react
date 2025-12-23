@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { USERS } from "../utils/data";
 
 type User={
     id:string;
@@ -15,8 +16,8 @@ type User={
 type Props={
     users:User[];
 }
-function Users({users}:Props){
-    const [usersSorted,setUsersSorted]=useState(users);
+function Users(){
+    const [usersSorted,setUsersSorted]=useState<User[]>(USERS);
     const [alphabetOrder,setAlphabetOrder]=useState(1);
     //fonction flecher
     const sortBy=(field:string,value:string)=>{
