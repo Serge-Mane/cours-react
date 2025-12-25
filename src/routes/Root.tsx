@@ -1,9 +1,28 @@
-import { Outlet } from "react-router-dom"
+import { createBrowserRouter } from "react-router-dom";
+import App from "../App";
+import Dashboard from "../PAGES/dashboard/Dashboard";
+import Users from "../users/Users";
 
-function Root() {
-  return (
-    <main><Outlet/></main>
-  )
-}
+const routes = createBrowserRouter([
+  {
+    path: "/",
+    children: [
+      {
+        index:true,
+        element:<App/>
+      },
+      {
+        path: "me",
+        element: <Dashboard/>,
+        children:[
+          { path: "users",
+          element: <Users/>
+        }
+        ],
+      },
+    ],
+  },
+]);
 
-export default Root
+
+export {routes};
