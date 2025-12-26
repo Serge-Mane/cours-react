@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { USERS } from "../utils/data";
 
 type User={
@@ -13,9 +13,6 @@ type User={
     about: string;
 }
 
-type Props={
-    users:User[];
-}
 function Users(){
     const [usersSorted,setUsersSorted]=useState<User[]>(USERS);
     const [alphabetOrder,setAlphabetOrder]=useState(1);
@@ -60,6 +57,10 @@ function Users(){
         });
         setUsersSorted([...result]);
     };
+
+    useEffect(()=>{
+        console.log("Effect");
+    },[]);
 
     return (
         <section >

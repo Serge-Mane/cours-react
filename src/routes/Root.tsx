@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 import App from "../App";
 import Dashboard from "../PAGES/dashboard/Dashboard";
 import Users from "../users/Users";
+import Demandes from "../PAGES/demandes/Demandes";
 
 const routes = createBrowserRouter([
   {
@@ -17,8 +18,17 @@ const routes = createBrowserRouter([
         children:[
           { path: "users",
           element: <Users/>
+        },
+        {
+           children:[
+          { path: "demandes",
+          element: <Demandes/>
+        }
+
+        ],
         }
         ],
+       
       },
     ],
   },
