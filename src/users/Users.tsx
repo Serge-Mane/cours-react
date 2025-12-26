@@ -58,8 +58,14 @@ function Users(){
         setUsersSorted([...result]);
     };
 
+    const getUsers=()=>{
+        fetch('https://jsonplaceholder.typicode.com/users')
+      .then(response => response.json())
+      .then((users) => setUsersSorted(users))
+    }
+
     useEffect(()=>{
-        console.log("Effect");
+        getUsers();
     },[]);
 
     return (
