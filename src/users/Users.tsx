@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { USERS } from "../utils/data";
+import { Link } from "react-router-dom";
 
 type User={
     id:string;
@@ -12,6 +13,7 @@ type User={
     address:string;
     about: string;
 }
+
 
 function Users(){
     const [usersSorted,setUsersSorted]=useState<User[]>(USERS);
@@ -58,14 +60,16 @@ function Users(){
         setUsersSorted([...result]);
     };
 
-    const getUsers=()=>{
-        fetch('https://jsonplaceholder.typicode.com/users')
-      .then(response => response.json())
-      .then((users) => setUsersSorted(users))
-    }
+    
 
+      const getUsersWithAssync=async ()=>{
+        const response= await fetch('https://jsonplaceholder.typicode.com/users');
+        const users= await response.json();
+       setUsersSorted(users);
+    };
+    
     useEffect(()=>{
-        getUsers();
+       getUsersWithAssync();
     },[]);
 
     return (
@@ -81,11 +85,11 @@ function Users(){
             </div>
             <div className="grid md:grid-cols-3 gap-4">
             {usersSorted.map(({id,firstName,lastName,email="Indisponible",phone,gender}:User)=>(
-                <article className="text-base rounded-lg bg-gray-300 border  border-gray-800 p-1.5" key={id}>
+                <Link to={`/me/users/${id}`} className="text-base rounded-lg bg-gray-300 border  border-gray-800 p-1.5" key={id}>
                     <h3 className="text-lg">{gender} {firstName} {lastName}</h3>
                     <p>{email}</p>
                     <p>{phone}</p>
-                </article>
+                </Link>
             ))}
             </div>
         </section>

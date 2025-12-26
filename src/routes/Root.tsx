@@ -3,7 +3,7 @@ import App from "../App";
 import Dashboard from "../PAGES/dashboard/Dashboard";
 import Users from "../users/Users";
 import Demandes from "../PAGES/demandes/Demandes";
-
+import UserDetails from "../PAGES/users-details/UserDetails";
 const routes = createBrowserRouter([
   {
     path: "/",
@@ -20,19 +20,19 @@ const routes = createBrowserRouter([
           element: <Users/>
         },
         {
-           children:[
-          { path: "demandes",
+         path: "users/:userId",
+          element: <UserDetails />
+        },
+        { path: "demandes",
           element: <Demandes/>
-        }
-
+        },
         ],
         }
         ],
        
       },
     ],
-  },
-]);
+);
 
 
 export {routes};
